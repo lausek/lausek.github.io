@@ -91,7 +91,21 @@ TypewriterAnimation = (options) => {
         setTimeout(deleteNextChar, options.timeoutBetweenChars)
     };
 
+    function calculateCycleTime(texts) {
+        return texts
+            .reduce((acc, text) => acc + text.length * options.timeoutBetweenChars + options.timeoutAfterWrite + options.timeoutAfterDelete, 0)
+    }
+
     function* createCycle(texts) {
+        const time = new Date().getTime();
+        const cycleTime = calculateCycleTime(texts);
+        const currentCycleTime = time % cycleTime;
+        const currentCycleIdx = Math.floor(currentCycleTime / (cycleTime / texts.length));
+
+        for (let i = currentCycleIdx; i < texts.length; i++) {
+            yield texts[i];
+        }
+
         while(true) {
             for(const text of texts) {
                 yield text;
