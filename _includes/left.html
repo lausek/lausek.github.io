@@ -42,8 +42,24 @@
     </ul>
 </nav>
 
-<div id="appearance" role="group" aria-label="Appearance" hidden>
-    <button type="button" data-appearance="light">Light</button>
-    <button type="button" data-appearance="dark">Dark</button>
-    <button type="button" data-appearance="system">System</button>
-</div>
+<button id="theme-toggle" type="button" hidden></button>
+<script>
+    (function () {
+        var ORDER = ["system", "light", "dark"];
+        var button = document.getElementById("theme-toggle");
+
+        function render() {
+            var appearance = window.appearance.get();
+            button.textContent = appearance + " theme";
+            button.setAttribute("aria-label", "Theme: " + appearance + ". Click to change.");
+        }
+
+        button.addEventListener("click", function () {
+            var next = ORDER[(ORDER.indexOf(window.appearance.get()) + 1) % ORDER.length];
+            window.appearance.set(next);
+        });
+        document.addEventListener("appearancechange", render);
+        render();
+        button.hidden = false;
+    })();
+</script>

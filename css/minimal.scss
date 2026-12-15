@@ -2,9 +2,10 @@
 ---
 
 /*
- * Black and white only, shared with loet. The theme is data-theme on <html>,
- * set before the first paint by the inline script in _layouts/default.html.
- * Without JavaScript there is no data-theme and the system scheme decides.
+ * Black and white only, shared with loet. The theme is data-theme="light|dark" on <html>,
+ * set before the first paint by the inline script in _layouts/default.html. Without
+ * JavaScript there is no data-theme and the system scheme decides.
+ * In dark mode the page is lifted off black so the black panel still stands out.
  */
 :root {
     color-scheme: light;
@@ -24,15 +25,15 @@
 @mixin dark {
     color-scheme: dark;
 
-    --page: #131313;
+    --page: #262626;
     --text: #f0f0f0;
-    --muted: #9a9b98;
-    --surface: #1e1e1e;
-    --surface-strong: #2a2a2a;
+    --muted: #a3a4a1;
+    --surface: #303030;
+    --surface-strong: #3a3a3a;
     --panel: #050505;
     --panel-text: #f0f0f0;
     --panel-shadow: rgb(0 0 0 / 0.9);
-    --chip: #3a3a3a;
+    --chip: #050505;
     --chip-text: #ffffff;
 }
 
@@ -112,36 +113,26 @@ p {
     padding: 10px;
 }
 
-#appearance {
-    display: flex;
-    gap: 5px;
-    padding-left: 20px;
-}
+#theme-toggle {
+    display: block;
+    margin-left: 20px;
+    padding: 0;
 
-#appearance[hidden] {
-    display: none;
-}
-
-#appearance > button {
-    font-family: 'Titillium Web';
-    font-weight: 600;
-    font-size: 0.8rem;
+    font: inherit;
+    font-size: 0.75rem;
     color: var(--panel-text);
     background: none;
     border: none;
-    border-radius: 0;
-    padding: 3px 8px;
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: pointer;
 }
 
-#appearance > button:hover {
-    opacity: 1;
+#theme-toggle[hidden] {
+    display: none;
 }
 
-#appearance > button[aria-pressed="true"] {
-    color: var(--panel);
-    background-color: var(--panel-text);
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
     opacity: 1;
 }
 
@@ -332,17 +323,14 @@ article {
         flex: 1;
     }
 
+    /* justified text leaves wide gaps between words on narrow screens */
     #right-content p {
         line-height: 1.7;
-        text-align: justify;
+        text-align: left;
     }
 
-    .article-content {
-        h1, h2, h3,
-        h4, h5, h6,
-        pre {
-          text-align: left;
-        }
+    article .article-content {
+        text-align: left;
     }
 
     #right-padding {
