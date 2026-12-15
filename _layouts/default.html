@@ -14,7 +14,20 @@ mode: center
         <meta name="color-scheme" content="light dark" />
         <meta name="theme-color" content="#131313" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
-        <script src="/js/appearance.js"></script>
+        <script>
+            // Set the saved theme before the first paint. js/appearance.js wires up the switch.
+            (function () {
+                var stored = null;
+                try {
+                    stored = localStorage.getItem("appearance");
+                } catch (e) {
+                    console.warn("Could not read the saved appearance, following the system", e);
+                }
+                var dark = stored === "dark" || (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+                document.documentElement.dataset.theme = dark ? "dark" : "light";
+            })();
+        </script>
+        <script src="/js/appearance.js" defer></script>
         <link rel="alternate" type="alternate/rss+xml" href="/feed.xml" />
         {% include stylesheet.html %}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
