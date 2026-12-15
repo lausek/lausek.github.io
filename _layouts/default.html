@@ -11,6 +11,10 @@ mode: center
             {{ site.title }}
         </title>
         <meta charset="utf-8" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#131313" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+        <script src="/js/appearance.js"></script>
         <link rel="alternate" type="alternate/rss+xml" href="/feed.xml" />
         {% include stylesheet.html %}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +28,6 @@ mode: center
         <link rel="icon" type="image/png" sizes="16x16" href="/img/icon/favicon-16x16.png">
         <link rel="manifest" href="/img/icon/site.webmanifest">
         <link rel="shortcut icon" href="/img/icon/favicon.ico">
-        <meta name="theme-color" content="#131313">
     </head>
     <body>
         <div id="left">
