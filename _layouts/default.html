@@ -11,6 +11,70 @@ mode: center
             {{ site.title }}
         </title>
         <meta charset="utf-8" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#131313" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+        <script>
+            // The appearance is light, dark or system. It is set as data-theme on <html>
+            // before the first paint, so nothing flashes. #theme-toggle in _includes/left.html
+            // cycles it through window.appearance.
+            (function () {
+                var KEY = "appearance";
+                // The panel color of each theme, for the browser chrome.
+                var CHROME = { light: "#131313", dark: "#050505" };
+                var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+                var current = read();
+
+                function read() {
+                    var stored = null;
+                    try {
+                        stored = localStorage.getItem(KEY);
+                    } catch (e) {
+                        console.warn("Could not read the saved appearance, following the system", e);
+                    }
+                    return stored === "light" || stored === "dark" ? stored : "system";
+                }
+
+                function apply() {
+                    var dark = current === "dark" || (current === "system" && systemDark.matches);
+                    var theme = dark ? "dark" : "light";
+                    document.documentElement.dataset.theme = theme;
+                    var metas = document.querySelectorAll('meta[name="theme-color"]');
+                    for (var i = 0; i < metas.length; i++) {
+                        metas[i].content = CHROME[theme];
+                    }
+                    document.dispatchEvent(new Event("appearancechange"));
+                }
+
+                function set(appearance) {
+                    current = appearance;
+                    try {
+                        if (appearance === "system") {
+                            localStorage.removeItem(KEY);
+                        } else {
+                            localStorage.setItem(KEY, appearance);
+                        }
+                    } catch (e) {
+                        console.warn("Could not save the appearance", e);
+                    }
+                    apply();
+                }
+
+                apply();
+                systemDark.addEventListener("change", apply);
+                // Another tab may change the appearance.
+                window.addEventListener("storage", function (event) {
+                    if (event.key !== KEY && event.key !== null) return;
+                    current = read();
+                    apply();
+                });
+
+                window.appearance = {
+                    get: function () { return current; },
+                    set: set,
+                };
+            })();
+        </script>
         <link rel="alternate" type="alternate/rss+xml" href="/feed.xml" />
         {% include stylesheet.html %}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +88,6 @@ mode: center
         <link rel="icon" type="image/png" sizes="16x16" href="/img/icon/favicon-16x16.png">
         <link rel="manifest" href="/img/icon/site.webmanifest">
         <link rel="shortcut icon" href="/img/icon/favicon.ico">
-        <meta name="theme-color" content="#131313">
     </head>
     <body>
         <div id="left">
